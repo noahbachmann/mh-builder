@@ -128,6 +128,14 @@ export function focusRegion(region: string): boolean {
   return true
 }
 
+/** Focus a region's top-left cell (e.g. the first search match), not the remembered one. */
+export function focusFirst(region: string): boolean {
+  const first = regionCells(region).sort(([, a], [, b]) => a.row - b.row || a.col - b.col)[0]
+  if (!first) return false
+  focusCell(first[0])
+  return true
+}
+
 export function currentRegion(): string | null {
   const el = document.activeElement as HTMLElement | null
   return (el && cells.get(el)?.region) ?? null

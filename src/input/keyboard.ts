@@ -18,7 +18,7 @@ import { WEAPON_TYPES } from '../data/types'
 import { useBuildStore } from '../stores/build'
 import { useMonsterStore } from '../stores/monster'
 import { useUiStore } from '../stores/ui'
-import { focusRegion, moveFocus, type Direction } from './focus-grid'
+import { currentRegion, focusFirst, focusRegion, moveFocus, type Direction } from './focus-grid'
 
 export const SHORTCUTS: [string, string][] = [
   ['↑ ↓ ← →', 'Move'],
@@ -113,10 +113,11 @@ export function installKeyboard(): () => void {
       return
     }
     if (typing) {
-      // leave the search box with arrow down
+      // leave the search box with arrow down: into its list's first match, else the center
       if (e.key === 'ArrowDown' && t.dataset.search !== undefined) {
         e.preventDefault()
-        focusCenter()
+        const list = t.dataset.searchList
+        if (!list || !focusFirst(list)) focusCenter()
       }
       return
     }
@@ -124,6 +125,15 @@ export function installKeyboard(): () => void {
     const dir = ARROWS[e.key]
     if (dir) {
       if (moveFocus(dir)) e.preventDefault()
+      else if (dir === 'up') {
+        // up from a list's top row goes back to its search box
+        const region = currentRegion()
+        const search = region && document.querySelector<HTMLInputElement>(`[data-search-list="${region}"]`)
+        if (search) {
+          search.focus()
+          e.preventDefault()
+        }
+      }
       return
     }
 

@@ -221,7 +221,7 @@ Usable from 340px. Breakpoints in `src/composables/useBreakpoint.ts` (`BREAKPOIN
   - `1`–`7` open Weapon / Head / Chest / Arms / Waist / Legs / Charm; `8` opens decorations; `C` / `M` open the Overview on Compare / Materials; `S` switches Equipment / Monsters (equipment keys switch back).
   - `Q` / `E` switch the previous / next sidebar tab.
   - `A` / `D` switch the previous / next sub-tab of the open screen (weapon type, armor rank, equipment piece in the decoration screen, Overview sub-tab).
-  - Tab moves between panels; each panel keeps its own cursor (roving tabindex). `F` focuses search.
+  - Tab moves between panels; each panel keeps its own cursor (roving tabindex). `F` focuses search; `↓` in the monster search moves to the first match (`↑` on the top row goes back to the search), the weapon search hands `↓` to the tree.
 - Skill infobox: hovering any skill name (sidebar, equipment cards, picker chips, overview, comparison) shows the skill's description and every level (hovered level highlighted, secret levels marked with the secret skill and set bonuses that unlock them). Cursor is `help` over skills.
 - Sharpness bars are drawn with CSS, not images.
 

@@ -26,7 +26,7 @@ function select(slug: string) {
   <section class="panel monster-list" aria-label="Large monsters">
     <header class="panel-head">Large Monsters</header>
     <div class="search-wrap">
-      <input v-model="query" class="search" type="search" placeholder="Search (F)" aria-label="Search monsters" data-search data-testid="monster-search" />
+      <input v-model="query" class="search" type="search" placeholder="Search (F)" aria-label="Search monsters" data-search data-search-list="monsters" data-testid="monster-search" />
     </div>
     <div class="panel-body">
       <p v-if="!store.index" class="dim note">Loading monsters…</p>
