@@ -40,6 +40,24 @@ test('S opens the Monsters page; field guide, info and loot', async ({ page }) =
   await expect(page).not.toHaveURL(/view=monsters/)
 })
 
+test('arrow down from the monster search walks the matches, up from the first goes back', async ({ page }) => {
+  await page.goto('/?view=monsters')
+  const search = page.getByTestId('monster-search')
+  const items = page.getByTestId('monster-item')
+  await search.fill('rath')
+  await expect(items).toHaveCount(6)
+  await search.press('ArrowDown')
+  await expect(items.nth(0)).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(items.nth(1)).toBeFocused()
+  await page.keyboard.press('ArrowUp')
+  await page.keyboard.press('ArrowUp')
+  await expect(search).toBeFocused()
+  await search.press('ArrowDown')
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('monster-name')).toHaveText(await items.nth(0).locator('.name').innerText())
+})
+
 test('damage output: builds, wounded, state, motion value, weights', async ({ page }) => {
   // one saved build next to the current one
   await page.goto(`/?b=1.${id36(DEFENDER_GS_1)}`)
